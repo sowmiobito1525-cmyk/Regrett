@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<title>For My Pondatii ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:sans-serif;
+    background:black;
+    color:white;
+    text-align:center;
+}
+
+/* pages */
+.page{display:none;padding:20px;}
+.active{display:block;animation:fade 1s;}
+
+/* image */
+img{
+    width:250px;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+/* button */
+button{
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    background:crimson;
+    color:white;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* quote */
+.quote{
+    color:#ff4d6d;
+    margin-top:15px;
+}
+
+/* animation */
+@keyframes fade{
+    from{opacity:0}
+    to{opacity:1}
+}
+
+/* glow */
+.glow{
+    animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+    from{text-shadow:0 0 10px pink;}
+    to{text-shadow:0 0 40px red;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+<source src="bgm.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active">
+<img src="couple.jpg">
+<h2>😔 Sorry Dii...</h2>
+<p>Naa romba hurt panniten... Aana unna vida mudiyathu...</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+<h3>💬 Unmai Pesalama...</h3>
+<p>Unna kasta padutha vendiya aal naan illa...</p>
+<p>Aana en kovathula naan apdi panniten...</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 3 MENU -->
+<div class="page">
+<h3>👇 Oru answer choose pannuu...</h3>
+
+<button onclick="go(3)">❤️ Naa unaku enna?</button><br>
+<button onclick="go(4)">💔 Unaku en mela kovam iruka?</button><br>
+<button onclick="go(5)">😭 Enna vittu poguviya?</button><br>
+<button onclick="go(6)">💖 Naa unaku mukiyama?</button><br>
+<button onclick="go(7)">🥺 Unaku en mela love iruka?</button>
+
+</div>
+
+<!-- ANSWER 1 -->
+<div class="page">
+<img src="bubu.gif">
+<h3>❤️ Nee dhaan en life...</h3>
+<p class="quote">"Unna vida enaku yaarum mukiyam illa..."</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- ANSWER 2 -->
+<div class="page">
+<img src="bubu.gif">
+<h3>💔 Kovam iruku... aana love adhigam...</h3>
+<p class="quote">"Kovam varum... aana unna vida mudiyathu..."</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- ANSWER 3 -->
+<div class="page">
+<img src="bubu.gif">
+<h3>😭 Unna vittu pogave mudiyathu...</h3>
+<p class="quote">"Nee illama naan illa..."</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- ANSWER 4 -->
+<div class="page">
+<img src="bubu.gif">
+<h3>💖 Nee romba mukiyam...</h3>
+<p class="quote">"En life la nee dhaan first..."</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- ANSWER 5 -->
+<div class="page">
+<img src="bubu.gif">
+<h3>🥺 Love romba iruku...</h3>
+<p class="quote">"Un mela dhaan full love..."</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- POEM 1 -->
+<div class="page">
+<p>
+கல்லூரியில் ஆரம்பித்த உறவு! காலபோக்கில் காதலாய் மாற🫶  
+அனைத்து உணர்வுகளும் உணர்ந்த பின்பும்!!  
+கனவுகள் இணைந்து! காமம் கலந்து! எல்லைகள் மீறிய பிறகும்!  
+ஏனோ உன்னை🫵 ஒவ்வருமுறையும் பார்க்கும்போதும் 👀  
+முதல் முறை பார்க்கும் உணர்வை தருகிறது❤️‍🩹  
+ஒருவேளை இதுதான் காதலா?  
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- POEM 2 -->
+<div class="page">
+<p>
+அவளை தவிர வேறு யாரும் இல்லை என்ற ஒருத்தியும்👤  
+அவள் இல்லையென்றால் வேறுருத்தி என்று இருந்த ஒருத்தியும்👤...  
+காதல் செய்தனர்👥🤔  
+ஒருவேளை இந்த சந்திப்பு காகத்தான் இந்த பிரபஞ்சம்  
+இருவருக்கும் முன்பு காதல் தோல்வியை குடுத்ததோ.  
+
+Edhu onnu pudhusu illa history tells  
+Rosilin ethana peru vena irukala ana juliet oruthitha♾️  
+purium nu neanikure... 💎🔚🪃
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- FINAL -->
+<div class="page">
+<img src="couple.jpg">
+<h1 class="glow">Love You Dii Pondatii ❤️</h1>
+<h2 class="glow">You Are Mine Forever 💍</h2>
+<p class="quote">"Nee en life la vandhadhu dhaan en luck..."</p>
+</div>
+
+<script>
+let pages=document.querySelectorAll(".page");
+let current=0;
+let bgm=document.getElementById("bgm");
+
+/* show page */
+function show(i){
+    pages[current].classList.remove("active");
+    current=i;
+    pages[current].classList.add("active");
+    bgm.play().catch(()=>{});
+}
+
+/* next */
+function next(){
+    if(current < pages.length-1){
+        show(current+1);
+    }
+}
+
+/* go specific */
+function go(i){
+    show(i);
+}
+</script>
+
+</body>
+</html>
